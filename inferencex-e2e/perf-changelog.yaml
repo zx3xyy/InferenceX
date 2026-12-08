@@ -14157,3 +14157,16 @@
     - "Image vllm/vllm-openai:nightly-f07ca06331e194be6b7ef56504f38a0f258535ee (vLLM main of 2026-12-08), pinned by digest. It includes vllm-project/vllm#66497, which adds the SM80 decode kernels for this model."
     - "The recipe is the H100 arm's without the c20 point and without PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True: SM80 falls back to the custom all-reduce, which cannot IPC-register CUDA graph buffers backed by CUDA VMM memory."
   pr-link: https://github.com/SemiAnalysisAI/InferenceX/pull/4993
+
+- config-keys:
+  - kimik3.1-fp4-gb300-tokenspeed-agentic-dspark-agg
+  - kimik3.1-fp4-gb300-tokenspeed-agentic-dspark-disagg
+  scenario-type:
+  - agentic-coding
+  description:
+  - Add Kimi-K3.1-Pro MXFP4 AgentX on GB300 with TP8/DCP8 at concurrency 1/4/8 and one DWDP16
+    prefill worker plus one DEP16 decode worker at concurrency 256/384/512/608. Use native host
+    cache for DCP8, shared host L2 for P/D, and sampled five-token DSpark drafting. Pin the replacement TokenSpeed
+    20261207 nightly from 80bdd65b and select synthetic acceptance from the committed golden curve; evals
+    use real block verification.
+  pr-link: https://github.com/SemiAnalysisAI/InferenceX/pull/5441
